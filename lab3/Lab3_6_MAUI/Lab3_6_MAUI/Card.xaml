@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Lab3_6_MAUI"
+             x:Name="this" x:Class="Lab3_6_MAUI.Card" x:DataType="local:Card">
+    <Border BindingContext="{x:Reference this}" BackgroundColor="{Binding CardColor}"
+            Stroke="{Binding BorderColor}" StrokeShape="RoundRectangle 5" Padding="8"
+            Margin="4" HorizontalOptions="Center">
+        <Grid ColumnSpacing="8" RowSpacing="6" ColumnDefinitions="75,200" RowDefinitions="75,4,Auto">
+            <Border Stroke="{Binding BorderColor}" BackgroundColor="{Binding IconBackgroundColor}"
+                    StrokeShape="RoundRectangle 38" HeightRequest="60" WidthRequest="60"
+                    HorizontalOptions="Center" VerticalOptions="Center">
+                <Image Source="{Binding IconImageSource}" Margin="-20" WidthRequest="100" HeightRequest="100" Aspect="AspectFill" />
+            </Border>
+            <Label Grid.Column="1" Text="{Binding CardTitle}" FontAttributes="Bold" FontSize="Large"
+                   VerticalTextAlignment="Center" TextColor="Black" />
+            <BoxView Grid.Row="1" Grid.ColumnSpan="2" BackgroundColor="{Binding BorderColor}" HeightRequest="2" />
+            <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding CardDescription}" TextColor="Black" />
+        </Grid>
+    </Border>
+</ContentView>

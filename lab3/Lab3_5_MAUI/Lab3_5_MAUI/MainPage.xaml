@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Lab3_5_MAUI"
+             x:Class="Lab3_5_MAUI.MainPage"
+             BackgroundColor="Lavender"
+             Title="Button Project">
+    <ScrollView>
+        <VerticalStackLayout Padding="14" Spacing="10">
+            <Border BackgroundColor="DarkSlateBlue" StrokeThickness="0" Padding="12">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Команда" FontSize="20" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="Лебедев Л." FontSize="17" TextColor="White" />
+                    <Label Text="Ишназаров Р. Д." FontSize="17" TextColor="White" />
+                    <Label Text="Гусев Н. С." FontSize="17" TextColor="White" />
+                    <Label Text="Терзикян В. Г." FontSize="17" TextColor="White" />
+                    <Label Text="Группа 15.27Д-БИ02/24б" FontSize="17" FontAttributes="Bold" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+            <Label x:Name="label" Text="Вращение Label" FontSize="20" FontAttributes="Bold"
+                   HorizontalOptions="Center" BackgroundColor="DarkOrange" TextColor="MidnightBlue"
+                   Padding="10" Margin="50,35" />
+            <Button x:Name="button" Text="Нажмите и удерживайте"
+                    TextColor="{Binding Source={x:Reference textColorPicker}, Path=SelectedItem.Color}"
+                    BackgroundColor="{Binding Source={x:Reference backgroundColorPicker}, Path=SelectedItem.Color}"
+                    BorderColor="{Binding Source={x:Reference borderColorPicker}, Path=SelectedItem.Color}"
+                    BorderWidth="3" CornerRadius="12"
+                    Pressed="OnButtonPressed" Released="OnButtonReleased" />
+            <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                <Label Text="Обычный" VerticalOptions="Center" TextColor="Black" />
+                <Switch x:Name="BoldSwitch" Toggled="OnSwitchToggled" />
+                <Label Text="Жирный" VerticalOptions="Center" TextColor="Black" />
+            </HorizontalStackLayout>
+            <Label Text="Размер шрифта кнопки" TextColor="Black" />
+            <Slider Minimum="12" Maximum="30" Value="{Binding Source={x:Reference button}, Path=FontSize}"
+                    MinimumTrackColor="DarkGreen" MaximumTrackColor="Orange" />
+            <Label Text="Толщина границы кнопки" TextColor="Black" />
+            <Slider Minimum="0" Maximum="12" Value="{Binding Source={x:Reference button}, Path=BorderWidth}"
+                    MinimumTrackColor="DarkGreen" MaximumTrackColor="Orange" />
+            <Label Text="Радиус скругления кнопки" TextColor="Black" />
+            <Slider Minimum="0" Maximum="24" Value="{Binding Source={x:Reference button}, Path=CornerRadius}"
+                    MinimumTrackColor="DarkGreen" MaximumTrackColor="Orange" />
+            <Label Text="Цвета и параметры кнопки" FontAttributes="Bold" TextColor="Black" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                <Label Text="Text Color:" Grid.Row="0" TextColor="Black" />
+                <Picker x:Name="textColorPicker" Grid.Row="0" Grid.Column="1"
+                        ItemsSource="{Binding Source={x:Static local:NamedColor.All}}"
+                        ItemDisplayBinding="{Binding FriendlyName}" SelectedIndex="1" />
+                <Label Text="Background Color:" Grid.Row="1" TextColor="Black" />
+                <Picker x:Name="backgroundColorPicker" Grid.Row="1" Grid.Column="1"
+                        ItemsSource="{Binding Source={x:Static local:NamedColor.All}}"
+                        ItemDisplayBinding="{Binding FriendlyName}" SelectedIndex="2" />
+                <Label Text="Border Color:" Grid.Row="2" TextColor="Black" />
+                <Picker x:Name="borderColorPicker" Grid.Row="2" Grid.Column="1"
+                        ItemsSource="{Binding Source={x:Static local:NamedColor.All}}"
+                        ItemDisplayBinding="{Binding FriendlyName}" SelectedIndex="3" />
+            </Grid>
+            <Label Text="Выбор цвета применяется к тексту, фону и границе кнопки." TextColor="Black" FontSize="13" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
