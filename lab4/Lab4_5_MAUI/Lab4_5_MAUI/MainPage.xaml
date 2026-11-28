@@ -1,0 +1,24 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="Lab4_5_MAUI.MainPage" Title="TableView Project" BackgroundColor="Lavender">
+    <TableView Intent="Data" HasUnevenRows="True" RowHeight="78" BackgroundColor="Lavender">
+        <TableRoot>
+            <TableSection Title="Первая секция" TextColor="Navy">
+                <ImageCell Text="Ракета Союз" Detail="soyus.png · ImageCell" ImageSource="soyus.png" TextColor="Black" DetailColor="DarkBlue" />
+                <SwitchCell Text="Включить службу" On="True" OnColor="DarkGreen" />
+                <EntryCell Label="Фамилия" Text="Лебедев" LabelColor="Black" />
+                <TextCell Text="TextCell" Detail="Работа с TableView" TextColor="Black" DetailColor="DarkBlue" />
+            </TableSection>
+            <TableSection Title="Вторая секция" TextColor="Crimson">
+                <ImageCell Text="Ракета Ангара" Detail="angara.png · ImageCell" ImageSource="angara.png" TextColor="Black" DetailColor="DarkRed" />
+                <SwitchCell Text="Включить режим" OnColor="Purple" />
+                <EntryCell Label="Имя" Text="Введите имя" LabelColor="Black" />
+                <TextCell Text="TextCell" Detail="Вторая секция" TextColor="Black" DetailColor="DarkRed" />
+                <ViewCell x:Name="vc" Tapped="OnViewCellTapped" Height="90">
+                    <Grid Padding="12" RowDefinitions="Auto,Auto" RowSpacing="5">
+                        <Label Text="Нажмите на пользовательскую ячейку" TextColor="Black" FontAttributes="Bold" />
+                        <Label x:Name="targ" Grid.Row="1" Text="Дополнительный текст ячейки" IsVisible="False" TextColor="Purple" />
+                    </Grid>
+                </ViewCell>
+            </TableSection>
+        </TableRoot>
+    </TableView>
+</ContentPage>

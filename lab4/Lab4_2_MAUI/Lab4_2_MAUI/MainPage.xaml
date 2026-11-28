@@ -1,0 +1,20 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="Lab4_2_MAUI.MainPage" BackgroundColor="Honeydew" Title="TimePicker Project">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="14">
+            <Border BackgroundColor="DarkSlateBlue" Padding="12">
+                <VerticalStackLayout>
+                    <Label Text="Команда: Лебедев Л., Ишназаров Р. Д., Гусев Н. С., Терзикян В. Г." TextColor="White"/>
+                    <Label Text="Группа 15.27Д-БИ02/24б" TextColor="White" FontAttributes="Bold"/>
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="Создание напоминания" FontSize="30" FontAttributes="Bold" TextColor="DarkGreen"/>
+            <Entry x:Name="Ent" Placeholder="О чём напомнить?" TextColor="Black"/>
+            <Label Text="Выберите время" FontSize="22" TextColor="Black"/>
+            <TimePicker x:Name="TmPicker" Time="00:00:00" Format="t" PropertyChanged="OnTimePickerChanged"/>
+            <HorizontalStackLayout>
+                <Label Text="Включить таймер" TextColor="Black" VerticalOptions="Center"/>
+                <Switch x:Name="Sw" Toggled="OnSwitchToggled"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

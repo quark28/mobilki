@@ -1,0 +1,23 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="Lab4_1_MAUI.MainPage" BackgroundColor="Lavender" Title="DatePicker Project">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="12">
+            <Border BackgroundColor="DarkSlateBlue" Padding="12">
+                <VerticalStackLayout>
+                    <Label Text="Команда: Лебедев Л., Ишназаров Р. Д., Гусев Н. С., Терзикян В. Г." TextColor="White"/>
+                    <Label Text="Группа 15.27Д-БИ02/24б" TextColor="White" FontAttributes="Bold"/>
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="Задайте интервал дат" FontSize="28" FontAttributes="Bold" TextColor="Navy"/>
+            <Label Text="Начальная дата:" TextColor="DarkGreen"/>
+            <DatePicker x:Name="startDatePicker" Format="d" DateSelected="OnDateSelected" TextColor="Navy"/>
+            <Label Text="Конечная дата:" TextColor="Crimson"/>
+            <DatePicker x:Name="endDatePicker" MinimumDate="{Binding Source={x:Reference startDatePicker},Path=Date}" Format="d" DateSelected="OnDateSelected" TextColor="Navy"/>
+            <HorizontalStackLayout>
+                <Label Text="Включить начальную дату" TextColor="Black" VerticalOptions="Center"/>
+                <Switch x:Name="includeSwitch" Toggled="OnSwitchToggled"/>
+            </HorizontalStackLayout>
+            <Label Text="Количество дней:" FontSize="22" TextColor="DarkGreen" HorizontalOptions="Center"/>
+            <Label x:Name="resultLabel" FontSize="64" TextColor="Navy" HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

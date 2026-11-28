@@ -1,0 +1,7 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="Lab4_3_MAUI.LocalImages" BackgroundColor="LightGoldenrodYellow">
+    <VerticalStackLayout Padding="15" Spacing="12">
+        <Label Text="Команда: Лебедев Л. · Ишназаров Р. Д. · Гусев Н. С. · Терзикян В. Г." TextColor="Black"/>
+        <Label Text="Локальное изображение" FontSize="26" TextColor="DarkGreen" HorizontalOptions="Center"/>
+        <Image Source="beach.png" HeightRequest="300" WidthRequest="300" Aspect="AspectFit" HorizontalOptions="Center"/>
+    </VerticalStackLayout>
+</ContentPage>

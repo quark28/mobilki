@@ -1,0 +1,7 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="Lab4_3_MAUI.GIFImages" BackgroundColor="Lavender">
+    <VerticalStackLayout Padding="15" Spacing="12">
+        <Label Text="Команда: Лебедев Л. · Ишназаров Р. Д. · Гусев Н. С. · Терзикян В. Г." TextColor="Black"/>
+        <Label Text="Анимированное GIF-изображение" FontSize="24" TextColor="Purple"/>
+        <Image Source="gif_file.gif" IsAnimationPlaying="True" HeightRequest="300" WidthRequest="300" Aspect="AspectFit"/>
+    </VerticalStackLayout>
+</ContentPage>
